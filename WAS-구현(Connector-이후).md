@@ -48,25 +48,25 @@
 
 각 클래스는 다음과 같은 역할을 가진다.
 
-- `**RequestHandler**`
+- **`RequestHandler`**
     
     Http Connection이 수립된 이후, Http 요청을 파싱하고 모든 요청 처리 흐름을 주도하는 클래스이다.
     
-- `**ControllerMapper**`
+- **`ControllerMapper`**
     
     Http 요청을 수행할 수 있는 Method를 찾아낸다.
     
-- `**ParameterMapper**`
+- **`ParameterMapper`**
     
     요청을 수행할 Method에 들어가는 파라미터를 Http 쿼리 파라미터에서 추출한다.
     
-- `**Parser**`
+- **`Parser`**
     
     RequestHandler가 파싱한 Http 쿼리 파라미터는 전부 String value로 HashMap에 저장되어 있다.
     
     Method가 원하는 파라미터로 바꿔주는 인터페이스. (현재 구현체로 `IntegerParser`,`DoubleParser`,`StringParser`가 있다.)
     
-- `**ControllerHandler**`
+- **`ControllerHandler`**
     
     `ControllerMapper` & `ParameterMapper`로부터 Method를 실행할 수 있는 조건들이 충족시켜지면, 서비스로직을 담당하는 Method를 호출한다.
     
@@ -74,7 +74,7 @@
     
     `RequestHandler`에게 해당 요청까지 담당하게 할 수 있지만 그렇게 하면 필드값이 너무 많아지고 Method를 invoke하는 과정이 전부 `RequestHandler`의 메인로직에 들어가기 때문에 코드의 가독성이 떨어진다고 생각했다.
     
-- `**HttpResponseBuilder**`
+- **`HttpResponseBuilder`**
     
     `ControllerHandler`로부터 받은 `MyHttpServletResponse` 값을 토대로 Socket에 Http응답 정보를 작성한다.
     
@@ -147,11 +147,11 @@ public void findAppropriateControllerMethod(ControllerHandler handler, String ur
 
 ## **`ParameterMapper`**
 
-`**ControllerHandler`** 에 들어있는 method로부터 파라미터정보들을 추출한다.
+**`ControllerHandler`** 에 들어있는 method로부터 파라미터정보들을 추출한다.
 
 모든 parameter을 Parser list들과 MyHttpServletRequest 내부의 쿼리파라미터 값들을 통해 매핑한다.
 
-method의 파라미터들을 전부 쿼리파라미터로부터 추출해냈다면 `**ControllerHandler`** 의 args값(method실행 시 파라미터들로 사용할 Object 배열)에 파라미터들을 주입한다.
+method의 파라미터들을 전부 쿼리파라미터로부터 추출해냈다면 **`ControllerHandler`** 의 args값(method실행 시 파라미터들로 사용할 Object 배열)에 파라미터들을 주입한다.
 
 **💻 ParameterMapper.class**
 
@@ -193,7 +193,7 @@ public void findAppropriateParameter(ControllerHandler handler, MyHttpServletReq
 }
 ```
 
-## `**ControllerHandler**`
+## **`ControllerHandler`**
 
 Method를 실행할 수 있는 인스턴스, 서비스 로직을 수행할 수 있는 Controller클래스의 Method, 파라미터로 쓰일 Object배열 agrs가 준비되면 handleController method를 통해 컨트롤러 method를 실행(invoke)한다.
 
@@ -239,7 +239,7 @@ public MyHttpServletResponse(String controllerReturnValue){
     
     `**RequestHandler` & `ControllerMapper` & `ParameterMapper` 등등 다른 객체의 코드 수정 없이**
     
-2. 어떤 Http 요청의 헤더값이 오더라도 유연하게 `**MyHttpServletRequest**` 객체에 매핑이 가능하다.
+2. 어떤 Http 요청의 헤더값이 오더라도 유연하게 **`MyHttpServletRequest`** 객체에 매핑이 가능하다.
     
     
 
