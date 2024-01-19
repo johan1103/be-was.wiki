@@ -29,9 +29,6 @@
 
 <img src="https://github.com/johan1103/be-was/assets/71641610/43d3ad21-8408-41d5-a45e-77ced87609ed" width="500">
 
-![mvcarch](https://github.com/johan1103/be-was/assets/71641610/43d3ad21-8408-41d5-a45e-77ced87609ed)
-
-
 정말 추상적으로 각 객체의 핵심 역할들을 찾아보면 다음과 같다.
 
 1. 핸들러(특정 URL에 맞는 컨트롤러 == 메서드) 찾기
