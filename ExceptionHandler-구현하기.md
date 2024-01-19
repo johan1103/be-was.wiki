@@ -3,6 +3,7 @@
 스프링에서는 `DispatcherServlet`이후 발생하는 모든 Exception에 대해서 일괄적으로 Handling하는 방식을 선택하고 있다. 해당 방식이 `ExceptionResolver`에게 최대한 예외 핸들링에 대한 책임이 집중되어 있는 구조라고 생각했고 이를 참고해서 구현해보았다.
 
 다음은 직접 구현한 `ExceptionHandler`의 구조이다.
+(Exception관련 부분 외의 구현에 대한 설명은 [여기](https://github.com/johan1103/be-was/wiki/WAS-%EA%B5%AC%ED%98%84(Connector-%EC%9D%B4%ED%9B%84))에서 확인할 수 있다.)
 
 <img src="https://github.com/johan1103/be-was/assets/71641610/7cbdc2d0-c9b1-4e39-b058-e78411041067" width="500"/>
 
